@@ -1,0 +1,34 @@
+# Build output
+target/
+*.class
+
+# Secrets / local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+.factorypath
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# JMeter results (keep summaries committed under docs/benchmarks)
+perf/jmeter/results/
+jmeter.log
+
+# Maven wrapper downloads
+.mvn/wrapper/maven-wrapper.jar

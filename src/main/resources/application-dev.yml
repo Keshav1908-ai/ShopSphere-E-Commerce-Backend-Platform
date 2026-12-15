@@ -1,0 +1,11 @@
+# Development profile: local PostgreSQL + Redis, sample catalogue data, verbose app logging.
+spring:
+  flyway:
+    locations: classpath:db/migration,classpath:db/seed
+  jpa:
+    show-sql: false
+
+logging:
+  level:
+    com.shopsphere: DEBUG
+    org.hibernate.SQL: ${SQL_LOG_LEVEL:INFO}

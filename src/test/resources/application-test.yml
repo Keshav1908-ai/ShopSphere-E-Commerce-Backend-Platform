@@ -1,0 +1,38 @@
+# Test profile. The datasource is replaced by an embedded PostgreSQL instance
+# (zonky embedded-postgres) and Redis by an embedded redis-server started by the tests,
+# so no locally installed services are required to run `mvnw test`.
+# Every value tests depend on is set explicitly here (not via ${...} placeholders), so a
+# developer's local .env file cannot change test behaviour.
+spring:
+  datasource:
+    username: test
+    password: test
+  flyway:
+    locations: classpath:db/migration
+  data:
+    redis:
+      host: localhost
+
+shopsphere:
+  jwt:
+    # TEST-ONLY key (base64 of 48 bytes). Not used by any real deployment.
+    secret: dGVzdC1vbmx5LXNpZ25pbmcta2V5LWZvci1zaG9wc3BoZXJlLXVuaXQtdGVzdHMtMDE=
+    access-token-ttl: 15m
+    refresh-token-ttl: 1d
+  rate-limit:
+    enabled: false
+  cache:
+    enabled: true
+  order:
+    tax-rate: 0.08
+    shipping-fee: 9.99
+    free-shipping-threshold: 100.00
+    max-quantity-per-item: 100
+  admin:
+    email: admin@test.shopsphere.local
+    password: Admin@12345
+
+logging:
+  level:
+    root: WARN
+    com.shopsphere: INFO

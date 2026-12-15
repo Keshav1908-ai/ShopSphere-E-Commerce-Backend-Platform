@@ -1,0 +1,23 @@
+# Load-testing profile. Activate together with dev:  --spring.profiles.active=dev,perf
+# - auth rate limiting is disabled (JMeter sends every request from one IP)
+# - request-path logging is reduced so logging does not dominate measurements
+# Toggle caching between runs with CACHE_ENABLED=true|false.
+shopsphere:
+  rate-limit:
+    enabled: false
+
+spring:
+  datasource:
+    hikari:
+      maximum-pool-size: ${DB_POOL_MAX_SIZE:40}
+      minimum-idle: ${DB_POOL_MAX_SIZE:40}
+
+server:
+  tomcat:
+    threads:
+      max: ${TOMCAT_MAX_THREADS:400}
+
+logging:
+  level:
+    root: WARN
+    com.shopsphere: INFO
